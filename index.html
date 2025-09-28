@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Mi Landing CV</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#skills" class="active">Habilidades</a></li>
+                <li><a href="#knowledge">Conocimientos</a></li>
+                <li><a href="#future">Futuro</a></li>
+            </ul>
+        </nav>
+
+        <header class="hero" data-aos="fade-down" data-aos-duration="1000">
+            <img src="LOGO CESD HORIZONTAL PNG BLANCO.png" alt="" class="logo">
+            <img src="https://lh3.googleusercontent.com/a-/ALV-UjV3zGaMKo1JInvyJkkRa5josLoh74UzHNxG4Rge19sc9d9ttBSIF0QWjCid1JvY1Fuhvj4k0pEFxcqHUxt_2XMKWQc6zNKZPz-TkqsVjXE7TNC26V-gv088VNmyLpyziDz_32nURcJSG7lBmrI3i7w-Y3WTwPoLaurfR1FHImO5tBrK0y4MTOCtYf46hLlZJtt42CHeHLQzkDyieudHakeGBeele2bRFiLTmduWr6jCx0z2ClArem1FGHiowxcb8AYu3lT-B76nrEkhGvzY_VnpNGo3mn4adTlvuMzCqelemgJWk1FJ-03qw7SYh4ihQEUrh6w6udNUjYzOo-zTEf4SD1oyROnl5SNU1brWhAJMfaJM3GEWU60qLFbjO6u-YOLacR-Sq4RalPsYX_cstftYxP075MgWMVmqjnQqlCPhUXpsBQLxRes8N4xcquMTsYFJmLgVBC8Jx3dJ-jRXeuDEo9G6JXAYiiyBspvRZX4v4jpcuXG97HGzaJ7PeHlfhJa0OkMG9MWJLHVwdjwJ4VWwe66NEJg9p8Pig8gNgXQh6lSJ3bzeeTPtIIWxkruVWw_OxmWry_3iPLBW-7fv06kcTf8tLCR0DqJfvkSyTaL1bTWDaLzkDzv7wjGp_EneCEa55dsxIoOi30OHztFTvvi_211HBwPkyqA2yRmX0QB6Pds4rKsK5SSv0-TC5TgQGdlrJByyLNRFOYw9fNYIAdpO2NiSBjccYWJMCPadtyomkfV_qrN23ot2MKrmO62iT8Kaqnzji5ILXP4FwUoy6d6spUz0yydU1-H1VeYEYdBp9N_Yotajbpse4FLNCCtRm0FLglpZlkb-RAKTFZSZmgJe7pXIW97liDTQdGS5630xPOD_zIQ1s5gR8GoDzNO7gV9Ec9U4C-O3c0jBhYgy1LmYKKdsyA6xVL5e5yGhLiAoQxSFmV2DlYZjw-gqlTSBmzJ-HOx49efN3UFviES31LWNgA32ljXP-Ckt8JN-1wOFSirxhg=s288-c-no" alt="Foto perfil" class="avatar" data-aos="zoom-in" data-aos-duration="1200" />
+            <h1 data-aos="fade-up" data-aos-duration="1000">Montserrat Collao</h1>
+            <p data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">Soy una estuidiante que le gusta diseñar y desarrollar soluciones creativas a cuestiones cotidianas. </p>
+        </header>
+
+        <main>
+            <section id="skills" data-aos="fade-right" data-aos-duration="900">
+                <h2>Habilidades</h2>
+                <ul>
+                <li data-aos="fade-up" data-aos-delay="100">JavaScript y HTML</li>
+                <li data-aos="fade-up" data-aos-delay="200">Diseño de páginas web (CSS)</li>
+                <li data-aos="fade-up" data-aos-delay="300">Trabajo en equipo y diseño</li>
+                <li data-aos="fade-up" data-aos-delay="400">Administración y organización de tareas</li>
+                </ul>
+            </section>
+
+            <section id="knowledge" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
+                <h2>Conocimientos</h2>
+                <p data-aos="zoom-in" data-aos-duration="1000">
+                Tengo conocimientos en lenguajes de programación como HTML y JavaScript, además, tengo experiencia en proyectos colaborativos.
+                </p>
+            </section>
+
+            <section id="future" data-aos="zoom-in" data-aos-duration="1100" data-aos-delay="300">
+                <h2>Qué deseo para el futuro</h2>
+                <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                En un futuro planeo formarme profesionalmente como ingeniera en sistemas, diseñando soluciones creativas y administrando tareas para llevar a cabo diversos proyectos.
+                </p>
+            </section>
+        </main>
+
+        <footer data-aos="fade-up" data-aos-duration="800">
+        <p>Contacto: <a href="mailto:correo@ejemplo.com">mcollao558@cesd.edu.ar</a></p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+        <script>AOS.init();
+
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll(".sidebar a");
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove("active"));
+                    const id = entry.target.getAttribute("id");
+                    document.querySelector(`.sidebar a[href="#${id}"]`).classList.add("active");
+                }
+                });
+            }, { threshold: 0.6 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        </script>
+    </body>
+</html>
